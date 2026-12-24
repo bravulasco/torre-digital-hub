@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torre Digital Hub — Calculadoras Gratuitas, APIs &amp; Automações Brasil</title>
+  <meta name="description" content="Calculadoras gratuitas de Margem Marketplaces (Mercado Livre, Shopee, Kiwify), Teto MEI 2026 & Fator R Simples Nacional e pacotes Open-Core Python." />
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:980px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0}
+    .card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px}
+    h1{font-size:28px;margin:0 0 8px} h2{font-size:18px;margin:18px 0 10px;color:#7dd3fc}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,select,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:10px;padding:10px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:13px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Torre Digital Hub — Ferramentas Gratuitas &amp; Engenharia Python BR</h1>
+    <p style="color:#8ea2c6">Utilitários gratuitos Open-Core para vendedores de marketplaces, MEIs e desenvolvedores no Brasil.</p>
+    <div class="grid">
+      <div class="card">
+        <h2>Calculadora Margem Marketplaces</h2>
+        <label>Canal <select id="ch"><option value="17,6">Mercado Livre Premium (17% + R$6)</option><option value="20,4">Shopee (20% + R$4)</option><option value="8.99,2.49">Kiwify Digital (8,99% + R$2,49)</option></select></label>
+        <label>Preço de Venda (R$) <input id="pr" type="number" value="149.90" step="0.01" /></label>
+        <label>Custo Produto + Frete (R$) <input id="co" type="number" value="55.00" step="0.01" /></label>
+        <label>Imposto Simples (%) <input id="tx" type="number" value="6.0" step="0.1" /></label>
+        <button onclick="calcMargin()">Calcular Lucro Líquido</button>
+        <div class="res" id="outM"></div>
+      </div>
+      <div class="card">
+        <h2>Simulador Teto MEI 2026 &amp; Fator R</h2>
+        <label>Faturamento Acumulado 12m (R$) <input id="rev" type="number" value="64800" /></label>
+        <label>Folha + Pró-Labore 12m (R$) <input id="pay" type="number" value="19000" /></label>
+        <button onclick="calcMei()">Analisar Regime Tributário</button>
+        <div class="res" id="outF"></div>
+      </div>
+    </div>
+    <h2>SDKs Open-Core &amp; Automação Sob Medida</h2>
+    <div class="grid">
+      <div class="card"><strong>Monitor Fiscal MEI &amp; Fator R</strong><p style="color:#8ea2c6">Biblioteca Python zero-dependências.</p><a class="btn" href="https://github.com/bravulasco/torre-fiscal-mei-brasil" target="_blank">Ver no GitHub</a></div>
+      <div class="card"><strong>Marketplace Margin SDK</strong><p style="color:#8ea2c6">Precificação automática ML, Shopee, Kiwify e Hotmart.</p><a class="btn" href="https://github.com/bravulasco/torre-marketplace-margin-br" target="_blank">Ver no GitHub</a></div>
+      <div class="card"><strong>Apify SEO &amp; Sitemap Auditor</strong><p style="color:#8ea2c6">Auditor ético pronto para Apify Store / Docker.</p><a class="btn" href="https://github.com/bravulasco/torre-apify-seo-auditor" target="_blank">Ver no GitHub</a></div>
+    </div>
+    <p style="color:#8ea2c6;font-size:13px;margin-top:20px">Precisa de bot, integração n8n, planilha financeira ou micro-SaaS sob medida (entrega em 48h)? Contato direto: <a href="mailto:hermesamoraa@gmail.com">hermesamoraa@gmail.com</a></p>
+  </div>
+  <script>
+    function calcMargin(){
+      const [fp,ff]=document.getElementById('ch').value.split(',').map(Number);
+      const p=+document.getElementById('pr').value||0,c=+document.getElementById('co').value||0,t=+document.getElementById('tx').value||0;
+      const fee=p*(fp/100)+ff,tax=p*(t/100),profit=p-c-fee-tax,m=p>0?(profit/p)*100:0;
+      const denom=1-((fp+t)/100),be=denom>0?(c+ff)/denom:0;
+      document.getElementById('outM').innerHTML=`<b>Lucro Líquido:</b> R$ ${profit.toFixed(2)} (${m.toFixed(1)}%)<br><b>Taxas + Imposto:</b> R$ ${(fee+tax).toFixed(2)}<br><b>Ponto de Equilíbrio:</b> R$ ${be.toFixed(2)}`;
+    }
+    function calcMei(){
+      const r=+document.getElementById('rev').value||0,p=+document.getElementById('pay').value||0;
+      const pct=(r/81000)*100,fr=r>0?(p/r)*100:0,rest=Math.max(0,81000-r);
+      document.getElementById('outF').innerHTML=`<b>Uso do Teto MEI:</b> ${pct.toFixed(1)}% (restam R$ ${rest.toFixed(2)})<br><b>Fator R:</b> ${fr.toFixed(1)}% (${fr>=28?'Anexo III ~6%':'Anexo V ~15,5%'})`;
+    }
+    calcMargin(); calcMei();
+  </script>
+</body>
+</html>
