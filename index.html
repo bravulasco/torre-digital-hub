@@ -42,28 +42,37 @@
       </div>
     </div>
 
-    <h2>Loja Instantânea — Checkout Direto USDC (Base / Polygon)</h2>
+    <h2>Loja Instantânea — Pague via Pix, Cartão, Transferência ou USDC</h2>
     <div class="grid">
       <div class="card">
-        <strong>1. Envie USDC na rede Base ou Polygon</strong>
-        <p style="color:#8ea2c6;font-size:13px">Endereço oficial não-custodial da Torre (validação automática on-chain):</p>
+        <strong>1. Pague em Real (Pix), Cartão ou Transferência → Conversão Automática em USDC</strong>
+        <p style="color:#8ea2c6;font-size:13px">Não tem cripto? Escolha <strong>Pix (BRL)</strong>, <strong>Cartão de Crédito</strong> ou <strong>Transferência</strong>: o provedor regulado converte automaticamente para USDC e envia direto para nossa carteira na Base/Polygon:</p>
         <pre id="usdc-addr">0xd55f22FC521411E27513E5F25854fB8A813EF40F</pre>
         <form id="usdc-form">
           <label>Produto Digital <select id="usdc-prod">
-            <option value="rel-01-kit-n8n-notion-pme">Kit Automação PME Brasil (n8n + Notion) — 19 USDC</option>
-            <option value="rel-02-monitor-mei-simples-2026">Monitor Fiscal MEI 2026 &amp; Fator R — 29 USDC</option>
-            <option value="rel-03-toolkit-automacao-freela-py">Toolkit Python Conciliação &amp; Freelas — 29 USDC</option>
-            <option value="rel-06-extensao-chrome-b2b-mvp">Extensão Chrome Table &amp; Lead Clipper — 19 USDC</option>
-            <option value="rel-07-apify-actor-scraper-etico">Apify Actor Auditor Ético SEO — 19 USDC</option>
-            <option value="rel-08-micro-api-rapidapi-brasil">Micro-API FastAPI Brasil — 19 USDC</option>
-            <option value="pro-api-key">Chave Pro Micro-APIs Torre (30 dias) — 9 USDC</option>
+            <option value="rel-01-kit-n8n-notion-pme">Kit Automação PME Brasil (n8n + Notion) — R$ 104,50 / 19 USDC</option>
+            <option value="rel-02-monitor-mei-simples-2026">Monitor Fiscal MEI 2026 &amp; Fator R — R$ 159,50 / 29 USDC</option>
+            <option value="rel-03-toolkit-automacao-freela-py">Toolkit Python Conciliação &amp; Freelas — R$ 159,50 / 29 USDC</option>
+            <option value="rel-06-extensao-chrome-b2b-mvp">Extensão Chrome Table &amp; Lead Clipper — R$ 104,50 / 19 USDC</option>
+            <option value="rel-07-apify-actor-scraper-etico">Apify Actor Auditor Ético SEO — R$ 104,50 / 19 USDC</option>
+            <option value="rel-08-micro-api-rapidapi-brasil">Micro-API FastAPI Brasil — R$ 104,50 / 19 USDC</option>
+            <option value="pro-api-key">Chave Pro Micro-APIs Torre (30 dias) — R$ 49,50 / 9 USDC</option>
           </select></label>
-          <label>Rede <select id="usdc-chain"><option value="base">Base Mainnet</option><option value="polygon">Polygon PoS</option></select></label>
-          <label>E-mail para recibo <input id="usdc-email" type="email" placeholder="seu@email.com" required /></label>
-          <label>Hash da transação (tx_hash) <input id="usdc-tx" placeholder="0x..." required /></label>
+          <label>Forma de Pagamento <select id="pay-method">
+            <option value="pix">Pix (BRL → USDC automático)</option>
+            <option value="card">Cartão de Crédito (USD/BRL → USDC automático)</option>
+            <option value="bank">Transferência Bancária (→ USDC automático)</option>
+          </select></label>
+          <label>Rede de Liquidação <select id="usdc-chain"><option value="base">Base Mainnet (taxa &lt; US$ 0,01)</option><option value="polygon">Polygon PoS</option></select></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">
+            <button type="button" id="open-fiat-btn" class="btn" style="flex:1">Pagar com Pix / Cartão (Conversão Automática)</button>
+          </div>
+          <div class="res" id="fiat-links" style="margin-bottom:8px">Clique acima para abrir o checkout regulado (Transak / MoonPay / Ramp) já preenchido com o valor e nossa carteira.</div>
+          <label>E-mail para recibo e liberação <input id="usdc-email" type="email" placeholder="seu@email.com" required /></label>
+          <label>Após o pagamento, cole o tx_hash (0x...) <input id="usdc-tx" placeholder="0x..." required /></label>
           <button type="submit">Verificar On-Chain e Liberar Download</button>
         </form>
-        <div class="res" id="usdc-status">Aguardando confirmação on-chain (sem KYC, sem intermediários).</div>
+        <div class="res" id="usdc-status">Validação automática na blockchain Base/Polygon com entrega imediata.</div>
       </div>
       <div class="card" id="orcamento">
         <strong>2. Automação, Bot ou API Sob Medida (48h)</strong>
@@ -104,6 +113,19 @@
     fetch(API_BASE + '/api/public/checkout-info').then(r=>r.json()).then(d=>{
       if(d && d.wallet_address) document.getElementById('usdc-addr').textContent = d.wallet_address;
     }).catch(()=>{});
+    document.getElementById('open-fiat-btn').addEventListener('click', async function(){
+      const box=document.getElementById('fiat-links'); box.textContent='Gerando links de pagamento Pix / Cartão → USDC...';
+      try{
+        const q=new URLSearchParams({product_id:document.getElementById('usdc-prod').value,method:document.getElementById('pay-method').value,chain:document.getElementById('usdc-chain').value});
+        const r=await fetch(API_BASE+'/api/public/fiat-checkout?'+q.toString());
+        const d=await r.json();
+        if(r.ok && d.providers){
+          box.innerHTML='<strong>Escolha o provedor regulado ('+d.fiat_currency+' '+d.fiat_amount.toFixed(2)+' → '+d.price_usdc+' USDC):</strong><br>' +
+            d.providers.map(p=>'<a class="btn" style="margin-right:6px" href="'+p.url+'" target="_blank" rel="noopener">'+p.name+'</a>').join('') +
+            '<div style="margin-top:6px;color:#8ea2c6;font-size:12px">'+d.auto_settlement_note+'</div>';
+        }else{ box.textContent=d.detail||'Falha ao gerar checkout.'; }
+      }catch(_){ box.textContent='Erro de conexão ao gerar links Pix/Cartão.'; }
+    });
     document.getElementById('usdc-form').addEventListener('submit', async function(e){
       e.preventDefault();
       const st=document.getElementById('usdc-status'); st.textContent='Consultando blockchain (Base/Polygon RPC)...';
