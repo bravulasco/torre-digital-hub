@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Torre Digital Hub — Calculadoras Gratuitas, APIs &amp; Automações Brasil</title>
-  <meta name="description" content="Calculadoras gratuitas de Margem Marketplaces (Mercado Livre, Shopee, Kiwify), Teto MEI 2026 & Fator R Simples Nacional e pacotes Open-Core Python." />
+  <title>Torre Digital Hub — Calculadoras Gratuitas, Checkout USDC &amp; Automações Brasil</title>
+  <meta name="description" content="Calculadoras gratuitas de Margem Marketplaces (Mercado Livre, Shopee, Kiwify), Teto MEI 2026 &amp; Fator R Simples Nacional, pacotes Open-Core Python e entrega imediata via USDC." />
   <style>
     body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
     .wrap{max-width:980px;margin:0 auto}
@@ -12,16 +12,17 @@
     .card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px}
     h1{font-size:28px;margin:0 0 8px} h2{font-size:18px;margin:18px 0 10px;color:#7dd3fc}
     label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
-    input,select,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    input,select,textarea,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box;font-family:inherit}
     button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
     .res{margin-top:10px;padding:10px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:13px}
+    pre{background:#0a1120;border:1px solid #1b314f;border-radius:8px;padding:10px;overflow-x:auto;font-size:12px;color:#34d399}
     a{color:#22d3ee}
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>Torre Digital Hub — Ferramentas Gratuitas &amp; Engenharia Python BR</h1>
-    <p style="color:#8ea2c6">Utilitários gratuitos Open-Core para vendedores de marketplaces, MEIs e desenvolvedores no Brasil.</p>
+    <p style="color:#8ea2c6">Utilitários gratuitos Open-Core para vendedores de marketplaces, MEIs e desenvolvedores no Brasil, com pacotes comerciais de liberação instantânea via USDC (Base/Polygon).</p>
     <div class="grid">
       <div class="card">
         <h2>Calculadora Margem Marketplaces</h2>
@@ -40,15 +41,53 @@
         <div class="res" id="outF"></div>
       </div>
     </div>
-    <h2>SDKs Open-Core &amp; Automação Sob Medida</h2>
+
+    <h2>Loja Instantânea — Checkout Direto USDC (Base / Polygon)</h2>
     <div class="grid">
-      <div class="card"><strong>Monitor Fiscal MEI &amp; Fator R</strong><p style="color:#8ea2c6">Biblioteca Python zero-dependências.</p><a class="btn" href="https://github.com/bravulasco/torre-fiscal-mei-brasil" target="_blank">Ver no GitHub</a></div>
+      <div class="card">
+        <strong>1. Envie USDC na rede Base ou Polygon</strong>
+        <p style="color:#8ea2c6;font-size:13px">Endereço oficial não-custodial da Torre (validação automática on-chain):</p>
+        <pre id="usdc-addr">0xd55f22FC521411E27513E5F25854fB8A813EF40F</pre>
+        <form id="usdc-form">
+          <label>Produto Digital <select id="usdc-prod">
+            <option value="rel-01-kit-n8n-notion-pme">Kit Automação PME Brasil (n8n + Notion) — 19 USDC</option>
+            <option value="rel-02-monitor-mei-simples-2026">Monitor Fiscal MEI 2026 &amp; Fator R — 29 USDC</option>
+            <option value="rel-03-toolkit-automacao-freela-py">Toolkit Python Conciliação &amp; Freelas — 29 USDC</option>
+            <option value="rel-06-extensao-chrome-b2b-mvp">Extensão Chrome Table &amp; Lead Clipper — 19 USDC</option>
+            <option value="rel-07-apify-actor-scraper-etico">Apify Actor Auditor Ético SEO — 19 USDC</option>
+            <option value="rel-08-micro-api-rapidapi-brasil">Micro-API FastAPI Brasil — 19 USDC</option>
+            <option value="pro-api-key">Chave Pro Micro-APIs Torre (30 dias) — 9 USDC</option>
+          </select></label>
+          <label>Rede <select id="usdc-chain"><option value="base">Base Mainnet</option><option value="polygon">Polygon PoS</option></select></label>
+          <label>E-mail para recibo <input id="usdc-email" type="email" placeholder="seu@email.com" required /></label>
+          <label>Hash da transação (tx_hash) <input id="usdc-tx" placeholder="0x..." required /></label>
+          <button type="submit">Verificar On-Chain e Liberar Download</button>
+        </form>
+        <div class="res" id="usdc-status">Aguardando confirmação on-chain (sem KYC, sem intermediários).</div>
+      </div>
+      <div class="card" id="orcamento">
+        <strong>2. Automação, Bot ou API Sob Medida (48h)</strong>
+        <p style="color:#8ea2c6;font-size:13px">Descreva sua demanda para receber proposta técnica automatizada por e-mail.</p>
+        <form id="inq-form">
+          <label>Nome ou Empresa <input id="inq-name" placeholder="Sua empresa" required /></label>
+          <label>E-mail de contato <input id="inq-email" type="email" placeholder="voce@empresa.com" required /></label>
+          <label>Escopo desejado <textarea id="inq-demand" rows="4" placeholder="Ex.: automação n8n, integração API, planilha financeira..." required></textarea></label>
+          <button type="submit">Enviar Pedido Digital</button>
+        </form>
+        <div class="res" id="inq-status">Atendimento 100% digital em conformidade com a LGPD.</div>
+      </div>
+    </div>
+
+    <h2>SDKs Open-Core &amp; Código Verificado</h2>
+    <div class="grid">
+      <div class="card"><strong>Monitor Fiscal MEI &amp; Fator R</strong><p style="color:#8ea2c6">Biblioteca Python zero-dependências com CI.</p><a class="btn" href="https://github.com/bravulasco/torre-fiscal-mei-brasil" target="_blank">Ver no GitHub</a></div>
       <div class="card"><strong>Marketplace Margin SDK</strong><p style="color:#8ea2c6">Precificação automática ML, Shopee, Kiwify e Hotmart.</p><a class="btn" href="https://github.com/bravulasco/torre-marketplace-margin-br" target="_blank">Ver no GitHub</a></div>
       <div class="card"><strong>Apify SEO &amp; Sitemap Auditor</strong><p style="color:#8ea2c6">Auditor ético pronto para Apify Store / Docker.</p><a class="btn" href="https://github.com/bravulasco/torre-apify-seo-auditor" target="_blank">Ver no GitHub</a></div>
     </div>
-    <p style="color:#8ea2c6;font-size:13px;margin-top:20px">Precisa de bot, integração n8n, planilha financeira ou micro-SaaS sob medida (entrega em 48h)? Contato direto: <a href="mailto:hermesamoraa@gmail.com">hermesamoraa@gmail.com</a></p>
+    <p style="color:#8ea2c6;font-size:13px;margin-top:20px">Contato direto: <a href="mailto:hermesamoraa@gmail.com">hermesamoraa@gmail.com</a> · <a href="https://potentially-harold-starts-blessed.trycloudflare.com/api-docs.html" target="_blank">API REST v1 Docs</a></p>
   </div>
   <script>
+    const API_BASE = "https://potentially-harold-starts-blessed.trycloudflare.com";
     function calcMargin(){
       const [fp,ff]=document.getElementById('ch').value.split(',').map(Number);
       const p=+document.getElementById('pr').value||0,c=+document.getElementById('co').value||0,t=+document.getElementById('tx').value||0;
@@ -62,6 +101,30 @@
       document.getElementById('outF').innerHTML=`<b>Uso do Teto MEI:</b> ${pct.toFixed(1)}% (restam R$ ${rest.toFixed(2)})<br><b>Fator R:</b> ${fr.toFixed(1)}% (${fr>=28?'Anexo III ~6%':'Anexo V ~15,5%'})`;
     }
     calcMargin(); calcMei();
+    fetch(API_BASE + '/api/public/checkout-info').then(r=>r.json()).then(d=>{
+      if(d && d.wallet_address) document.getElementById('usdc-addr').textContent = d.wallet_address;
+    }).catch(()=>{});
+    document.getElementById('usdc-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const st=document.getElementById('usdc-status'); st.textContent='Consultando blockchain (Base/Polygon RPC)...';
+      try{
+        const r=await fetch(API_BASE+'/api/public/verify-usdc-payment',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({chain:document.getElementById('usdc-chain').value,tx_hash:document.getElementById('usdc-tx').value.trim(),product_id:document.getElementById('usdc-prod').value,buyer_email:document.getElementById('usdc-email').value.trim()})});
+        const d=await r.json();
+        st.innerHTML=r.ok ? (d.download_url ? 'Confirmado ('+d.amount_usdc+' USDC)! <a href="'+API_BASE+d.download_url+'">Baixar Pacote (.zip)</a>' : 'Confirmado! Chave Pro API: <code>'+d.api_key+'</code>') : (d.detail||'Pagamento não confirmado.');
+      }catch(_){ st.textContent='Erro de rede ao consultar verificação on-chain.'; }
+    });
+    document.getElementById('inq-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const st=document.getElementById('inq-status'); st.textContent='Registrando solicitação...';
+      try{
+        const r=await fetch(API_BASE+'/api/public/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({client_name:document.getElementById('inq-name').value.trim(),contact_email:document.getElementById('inq-email').value.trim(),demand:document.getElementById('inq-demand').value.trim()})});
+        const d=await r.json();
+        st.textContent=r.ok ? 'Pedido registrado (#'+d.id+'). Nossa equipe enviará a proposta no seu e-mail.' : (d.detail||'Erro ao registrar.');
+        if(r.ok) e.target.reset();
+      }catch(_){ st.textContent='Falha de conexão ao enviar pedido.'; }
+    });
   </script>
 </body>
 </html>
