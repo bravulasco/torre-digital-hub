@@ -1,5 +1,15 @@
 # Torre Digital Hub
 
-Portal estático gratuito com Calculadoras MEI 2026 e Margem de Marketplaces BR + Checkout direto USDC (Base/Polygon) + catálogo de SDKs Open-Core.
-- Página ao vivo (GitHub Pages): https://bravulasco.github.io/torre-digital-hub/
+Portal gratuito com 10 ferramentas interativas de negócios (Brasil PT-BR, Global EN e LATAM ES) + Kits Open-Core com checkout Pix, Cartão e USDC (Base/Polygon).
+
+- **Portal Brasil (MEI & Marketplaces):** https://bravulasco.github.io/torre-digital-hub/
+- **Calculadora Taxas Maquininha vs Pix:** https://bravulasco.github.io/torre-digital-hub/calculadora-pix-taxa.html
+- **Calculadora CLT vs PJ 2026:** https://bravulasco.github.io/torre-digital-hub/calculadora-clt-pj.html
+- **Calculadora Valor Hora & Serviço:** https://bravulasco.github.io/torre-digital-hub/calculadora-precificacao-servico.html
+- **Global SaaS LTV/CAC & Freelance (EN):** https://bravulasco.github.io/torre-digital-hub/global-tools.html
+- **Break-Even ROAS Calculator (EN):** https://bravulasco.github.io/torre-digital-hub/roi-ads-calculator.html
+- **AI & LLM API Cost Calculator (EN):** https://bravulasco.github.io/torre-digital-hub/ai-api-cost-calculator.html
+- **Calculadoras LATAM (ES):** https://bravulasco.github.io/torre-digital-hub/latam-es.html
+- **Ofertas & Kits Prontos (Pix/Cartão/USDC):** https://bravulasco.github.io/torre-digital-hub/ofertas.html
+- **Portfólio Técnico & Demos:** https://bravulasco.github.io/torre-digital-hub/demos.html
 - Contato comercial: hermesamoraa@gmail.com
