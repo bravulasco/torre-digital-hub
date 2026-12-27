@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Gratuita de Valor Hora &amp; Preço de Serviço (Brasil 2026) — Torre Digital Hub</title>
+  <meta name="description" content="Calcule seu valor hora mínimo e preço de projeto como freelancer, consultor ou agência no Brasil descontando impostos, custos fixos e margem de lucro." />
+  <link rel="canonical" href="https://bravulasco.github.io/torre-digital-hub/calculadora-precificacao-servico.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora Valor Hora e Preço de Serviço Brasil","url":"https://bravulasco.github.io/torre-digital-hub/calculadora-precificacao-servico.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:920px;margin:0 auto}.card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px;margin:16px 0}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:12px;padding:12px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:14px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Portal Brasil</a> · <a href="calculadora-clt-pj.html">CLT vs PJ</a> · <a href="calculadora-pix-taxa.html">Calc. Pix</a> · <a href="ofertas.html">Ofertas</a></p>
+    <h1>Calculadora Gratuita de Valor Hora &amp; Preço de Projeto (Brasil)</h1>
+    <p style="color:#8ea2c6">Defina seu valor hora lucrativo descontando impostos, despesas fixas e horas não-faturáveis.</p>
+    <div class="card">
+      <label>Meta de Renda Líquida Mensal (R$) <input id="meta" type="number" value="10000" step="500" /></label>
+      <label>Custos Fixos Mensais — Software/Internet/Contador (R$) <input id="fix" type="number" value="1200" step="100" /></label>
+      <label>Horas Faturáveis por Mês <input id="hrs" type="number" value="110" /></label>
+      <label>Impostos + Reserva (%) <input id="imp" type="number" value="12" step="1" /></label>
+      <button onclick="calcServ()">Calcular Valor Hora</button>
+      <div class="res" id="outServ"></div>
+    </div>
+    <div class="card">
+      <h2>Toolkit Python Conciliação, Propostas &amp; Automação Freelas</h2>
+      <p style="color:#8ea2c6">Automatize faturamento, propostas e relatórios de clientes. Entrega imediata via Pix (R$ 159,50) ou USDC.</p>
+      <a class="btn" href="https://global.transak.com/?fiatCurrency=BRL&amp;fiatAmount=159.5&amp;cryptoCurrencyCode=USDC&amp;network=base&amp;walletAddress=0xd55f22FC521411E27513E5F25854fB8A813EF40F&amp;disableWalletAddressForm=true&amp;paymentMethod=pix" target="_blank" rel="noopener">Comprar Toolkit Freelas via Pix →</a>
+    </div>
+  </div>
+  <script>
+    function calcServ(){
+      const m=+document.getElementById('meta').value||0, f=+document.getElementById('fix').value||0, h=Math.max(1,+document.getElementById('hrs').value||100), imp=(+document.getElementById('imp').value||12)/100;
+      const bruto=(m+f)/Math.max(0.2,1-imp), vh=bruto/h, proj20=vh*20;
+      document.getElementById('outServ').innerHTML='Valor Hora Mínimo: <strong>R$ '+vh.toFixed(2)+'/h</strong> · Projeto de 20h: <strong>R$ '+proj20.toFixed(0)+'</strong> · Faturamento Bruto Necessário: R$ '+bruto.toFixed(0)+'/mês.';
+    }
+    calcServ();
+    fetch('https://potentially-harold-starts-blessed.trycloudflare.com/api/public/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'pageview',page:'gh-pages:/calculadora-precificacao-servico.html'})}).catch(()=>{});
+  </script>
+</body>
+</html>
