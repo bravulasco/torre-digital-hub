@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bravulasco.github.io/torre-digital-hub/sitemap.xml

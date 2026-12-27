@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SaaS LTV/CAC &amp; Freelance Rate Calculator (USD/EUR) — Torre Digital Hub</title>
+  <meta name="description" content="Free online SaaS Unit Economics (LTV, CAC, Payback Months) and Global Freelance Hourly Rate Calculator in USD/EUR. Instant automation kits with Card &amp; USDC checkout." />
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:960px;margin:0 auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:18px 0}
+    .card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:10px;padding:10px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:13px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Versão Brasil (Calculadoras MEI &amp; Marketplaces BRL)</a></p>
+    <h1>Free Global Business Calculators (USD / EUR)</h1>
+    <p style="color:#8ea2c6">Built for founders, SaaS operators, agencies and freelancers worldwide. Zero signup required.</p>
+    <div class="grid">
+      <div class="card">
+        <h2>SaaS Unit Economics (LTV / CAC)</h2>
+        <label>Monthly Price (ARPU in USD) <input id="arpu" type="number" value="49" /></label>
+        <label>Gross Margin (%) <input id="gm" type="number" value="82" /></label>
+        <label>Monthly Churn (%) <input id="ch" type="number" value="4.5" step="0.1" /></label>
+        <label>Customer Acquisition Cost (CAC USD) <input id="cac" type="number" value="180" /></label>
+        <button onclick="calcSaas()">Calculate LTV / CAC</button>
+        <div class="res" id="outS"></div>
+      </div>
+      <div class="card">
+        <h2>Freelance &amp; Agency Rate Calculator</h2>
+        <label>Target Annual Net Income (USD) <input id="inc" type="number" value="90000" /></label>
+        <label>Billable Hours / Week <input id="hrs" type="number" value="25" /></label>
+        <label>Working Weeks / Year <input id="wks" type="number" value="46" /></label>
+        <label>Tax + Overhead Buffer (%) <input id="ovh" type="number" value="28" /></label>
+        <button onclick="calcRate()">Calculate Minimum Hourly Rate</button>
+        <div class="res" id="outR"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Automation &amp; Micro-SaaS Starter Kits (Instant Delivery)</h2>
+      <p style="color:#8ea2c6">Save weeks of engineering with tested Python/FastAPI/n8n kits. Pay via Credit Card (auto-converted) or direct USDC on Base/Polygon (<code>0xd55f22FC521411E27513E5F25854fB8A813EF40F</code>).</p>
+      <a class="btn" href="index.html#usdc-form">Get Instant Access (Card / Pix / USDC) →</a>
+    </div>
+  </div>
+  <script>
+    function calcSaas(){
+      const arpu=+document.getElementById('arpu').value||0, gm=(+document.getElementById('gm').value||80)/100, ch=Math.max(0.001,(+document.getElementById('ch').value||5)/100), cac=Math.max(1,+document.getElementById('cac').value||1);
+      const ltv=(arpu*gm)/ch, ratio=ltv/cac, payback=cac/Math.max(0.01,arpu*gm);
+      document.getElementById('outS').innerHTML='LTV: <strong>$'+ltv.toFixed(0)+'</strong> · LTV:CAC: <strong>'+ratio.toFixed(2)+'x</strong> · Payback: <strong>'+payback.toFixed(1)+' mo</strong> ('+(ratio>=3?'Healthy to scale':'Optimize retention/CAC')+')';
+    }
+    function calcRate(){
+      const inc=+document.getElementById('inc').value||0, hrs=Math.max(1,+document.getElementById('hrs').value||25), wks=Math.max(1,+document.getElementById('wks').value||46), ovh=(+document.getElementById('ovh').value||25)/100;
+      const gross=inc/(1-ovh), hourly=gross/(hrs*wks), day=hourly*6;
+      document.getElementById('outR').innerHTML='Min Hourly Rate: <strong>$'+hourly.toFixed(2)+'/hr</strong> · Day Rate (6h): <strong>$'+day.toFixed(0)+'</strong> · Gross Target: $'+gross.toFixed(0)+'/yr';
+    }
+    calcSaas(); calcRate();
+  </script>
+</body>
+</html>
