@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free ROAS &amp; Break-Even Ad Spend Calculator — Torre Digital Hub</title>
+  <meta name="description" content="Calculate your exact Break-Even ROAS, Target CPA and Net Profit per order for Meta Ads, Google Ads and TikTok Ads. Free online tool for e-commerce and agencies." />
+  <link rel="canonical" href="https://bravulasco.github.io/torre-digital-hub/roi-ads-calculator.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free ROAS & Break-Even Calculator","url":"https://bravulasco.github.io/torre-digital-hub/roi-ads-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:920px;margin:0 auto}.card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px;margin:16px 0}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:12px;padding:12px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:14px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="global-tools.html">← Global SaaS &amp; Freelance Tools</a> · <a href="index.html">Brasil (PT-BR)</a> · <a href="demos.html">Demos</a></p>
+    <h1>Free Break-Even ROAS &amp; Target CPA Calculator</h1>
+    <p style="color:#8ea2c6">Find the exact ROAS and maximum CPA you can pay on Google, Meta or TikTok Ads without losing money.</p>
+    <div class="card">
+      <label>Average Order Value (AOV in USD) <input id="aov" type="number" value="79" step="0.01" /></label>
+      <label>Product + Shipping + Payment Fee Cost (USD) <input id="cogs" type="number" value="28" step="0.01" /></label>
+      <label>Current Campaign ROAS (e.g. 2.8) <input id="roas" type="number" value="2.8" step="0.1" /></label>
+      <button onclick="calcRoas()">Calculate Break-Even ROAS</button>
+      <div class="res" id="outRoas"></div>
+    </div>
+    <div class="card">
+      <h2>Automate Reporting, SEO Audits &amp; E-commerce Pricing</h2>
+      <p style="color:#8ea2c6">Get our tested Python/FastAPI/n8n automation kits with instant delivery via Credit Card ($19 USD) or USDC (Base/Polygon).</p>
+      <a class="btn" href="https://buy.moonpay.com/?currencyCode=usdc_base&amp;baseCurrencyCode=USD&amp;baseCurrencyAmount=19&amp;walletAddress=0xd55f22FC521411E27513E5F25854fB8A813EF40F&amp;paymentMethod=credit_debit_card" target="_blank" rel="noopener">Get Starter Kit ($19 Card) →</a>
+    </div>
+  </div>
+  <script>
+    function calcRoas(){
+      const aov=+document.getElementById('aov').value||0, cogs=+document.getElementById('cogs').value||0, roas=Math.max(0.01,+document.getElementById('roas').value||1);
+      const margin=Math.max(0.01,aov-cogs), beRoas=aov/margin, adCost=aov/roas, net=margin-adCost;
+      document.getElementById('outRoas').innerHTML='Break-Even ROAS: <strong>'+beRoas.toFixed(2)+'x</strong> · Max CPA: <strong>$'+margin.toFixed(2)+'</strong> · Net Profit/Order at '+roas.toFixed(1)+'x: <strong>$'+net.toFixed(2)+'</strong>';
+    }
+    calcRoas();
+  </script>
+</body>
+</html>
