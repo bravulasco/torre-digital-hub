@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadoras Gratis E-commerce y Freelance (USD/EUR) — Torre Digital Hub</title>
+  <meta name="description" content="Calculadoras gratuitas de Margen E-commerce (Mercado Libre, Amazon, Shopify) y Tarifa Freelance en USD/EUR. Kits de automatización con pago inmediato vía Tarjeta o USDC." />
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:960px;margin:0 auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin:18px 0}
+    .card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:10px;padding:10px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:13px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Português (Brasil)</a> · <a href="global-tools.html">English (Global)</a> · <a href="demos.html">Portafolio &amp; Demos</a></p>
+    <h1>Calculadoras Gratuitas para Negocios LATAM y España</h1>
+    <p style="color:#8ea2c6">Sin registro. Calcula tu margen real en marketplaces y tu tarifa por hora rentable en dólares o euros.</p>
+    <div class="grid">
+      <div class="card">
+        <h2>Margen Real E-commerce / Marketplace</h2>
+        <label>Precio de Venta (USD) <input id="ep" type="number" value="45" /></label>
+        <label>Costo Producto + Envío (USD) <input id="ec" type="number" value="18" /></label>
+        <label>Comisión Plataforma (%) <input id="ef" type="number" value="15" /></label>
+        <label>Publicidad / Ads (%) <input id="ea" type="number" value="10" /></label>
+        <button onclick="calcEc()">Calcular Ganancia Neta</button>
+        <div class="res" id="outE"></div>
+      </div>
+      <div class="card">
+        <h2>Kits de Automatización &amp; Micro-SaaS</h2>
+        <p style="color:#8ea2c6">Automatiza conciliaciones, auditorías SEO y procesos repetitivos con nuestros paquetes Python/FastAPI/n8n probados en CI.</p>
+        <p style="color:#8ea2c6;font-size:12px">Pago instantáneo con Tarjeta, Transferencia o USDC (Base/Polygon: <code>0xd55f22FC521411E27513E5F25854fB8A813EF40F</code>).</p>
+        <a class="btn" href="index.html#usdc-form">Ver Catálogo &amp; Checkout →</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function calcEc(){
+      const p=+document.getElementById('ep').value||0, c=+document.getElementById('ec').value||0, f=(+document.getElementById('ef').value||0)/100, a=(+document.getElementById('ea').value||0)/100;
+      const net=p-c-(p*f)-(p*a), mg=p>0?(net/p)*100:0;
+      document.getElementById('outE').innerHTML='Ganancia Neta: <strong>$'+net.toFixed(2)+' USD</strong> · Margen Real: <strong>'+mg.toFixed(1)+'%</strong>';
+    }
+    calcEc();
+  </script>
+</body>
+</html>
