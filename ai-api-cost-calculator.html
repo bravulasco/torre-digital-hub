@@ -45,6 +45,7 @@
       document.getElementById('outAi').innerHTML='Monthly Cloud API Cost: <strong>$'+total.toFixed(2)+'/mo</strong> ('+inM.toFixed(1)+'M in + '+outM.toFixed(1)+'M out tokens) · Annual: <strong>$'+(total*12).toFixed(0)+'/yr</strong>.';
     }
     calcAi();
+    fetch('https://potentially-harold-starts-blessed.trycloudflare.com/api/public/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'pageview',page:'gh-pages:/ai-api-cost-calculator.html'})}).catch(()=>{});
   </script>
 </body>
 </html>
