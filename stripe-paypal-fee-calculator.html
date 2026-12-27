@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Stripe, PayPal &amp; Crypto USDC Fee Calculator (2026) — Torre Digital Hub</title>
+  <meta name="description" content="Compare exact Stripe (2.9% + $0.30), PayPal (3.49% + $0.49) and Base/Polygon USDC payment fees. Free net payout and reverse fee calculator for online sellers." />
+  <link rel="canonical" href="https://bravulasco.github.io/torre-digital-hub/stripe-paypal-fee-calculator.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Stripe & PayPal Fee Calculator","url":"https://bravulasco.github.io/torre-digital-hub/stripe-paypal-fee-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:920px;margin:0 auto}.card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px;margin:16px 0}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:12px;padding:12px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:14px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="global-tools.html">← Global Tools</a> · <a href="roi-ads-calculator.html">ROAS Calc</a> · <a href="ai-api-cost-calculator.html">AI Cost Calc</a> · <a href="ofertas.html">Offers</a></p>
+    <h1>Free Stripe &amp; PayPal Fee Calculator (vs Direct USDC)</h1>
+    <p style="color:#8ea2c6">See how much payment gateways deduct from each invoice and how much you should charge to keep 100% net.</p>
+    <div class="card">
+      <label>Invoice Amount (USD) <input id="amt" type="number" value="500" step="10" /></label>
+      <button onclick="calcFee()">Compare Gateway Fees</button>
+      <div class="res" id="outFee"></div>
+    </div>
+    <div class="card">
+      <h2>Automation &amp; Micro-SaaS Kits (Card or Zero-Fee USDC)</h2>
+      <p style="color:#8ea2c6">Launch faster with our CI-tested Python/FastAPI/n8n kits. Pay via Card ($19 USD) or direct USDC on Base/Polygon.</p>
+      <a class="btn" href="https://buy.moonpay.com/?currencyCode=usdc_base&amp;baseCurrencyCode=USD&amp;baseCurrencyAmount=19&amp;walletAddress=0xd55f22FC521411E27513E5F25854fB8A813EF40F&amp;paymentMethod=credit_debit_card" target="_blank" rel="noopener">Get Starter Kit ($19 Card) →</a>
+    </div>
+  </div>
+  <script>
+    function calcFee(){
+      const a=+document.getElementById('amt').value||0;
+      const stFee=a*0.029+0.30, ppFee=a*0.0349+0.49;
+      document.getElementById('outFee').innerHTML='Stripe Fee: <strong>$'+stFee.toFixed(2)+'</strong> (Net $'+(a-stFee).toFixed(2)+') · PayPal Fee: <strong>$'+ppFee.toFixed(2)+'</strong> (Net $'+(a-ppFee).toFixed(2)+') · Base/Polygon USDC: <strong>~$0.01</strong> (Net $'+(a-0.01).toFixed(2)+').';
+    }
+    calcFee();
+    fetch('https://potentially-harold-starts-blessed.trycloudflare.com/api/public/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'pageview',page:'gh-pages:/stripe-paypal-fee-calculator.html'})}).catch(()=>{});
+  </script>
+</body>
+</html>
