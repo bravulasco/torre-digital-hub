@@ -42,6 +42,7 @@
       document.getElementById('outRoas').innerHTML='Break-Even ROAS: <strong>'+beRoas.toFixed(2)+'x</strong> · Max CPA: <strong>$'+margin.toFixed(2)+'</strong> · Net Profit/Order at '+roas.toFixed(1)+'x: <strong>$'+net.toFixed(2)+'</strong>';
     }
     calcRoas();
+    fetch('https://potentially-harold-starts-blessed.trycloudflare.com/api/public/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'pageview',page:'gh-pages:/roi-ads-calculator.html'})}).catch(()=>{});
   </script>
 </body>
 </html>
