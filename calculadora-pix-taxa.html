@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Gratuita de Taxas Maquininha vs Pix &amp; Parcelamento — Torre Digital Hub</title>
+  <meta name="description" content="Descubra quanto cobrar no cartão parcelado em até 12x vs Pix sem perder margem. Simulador gratuito para lojistas, autônomos e MEIs no Brasil." />
+  <link rel="canonical" href="https://bravulasco.github.io/torre-digital-hub/calculadora-pix-taxa.html" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora Taxas Maquininha vs Pix Brasil","url":"https://bravulasco.github.io/torre-digital-hub/calculadora-pix-taxa.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;background:#070c16;color:#e6eefc;margin:0;padding:28px 18px;line-height:1.55}
+    .wrap{max-width:920px;margin:0 auto}.card{background:#0f182a;border:1px solid #1e2d48;border-radius:14px;padding:18px;margin:16px 0}
+    label{display:block;font-size:12px;color:#8ea2c6;margin-top:8px}
+    input,button{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #26395b;background:#0a1120;color:#fff;margin-top:4px;box-sizing:border-box}
+    button,.btn{background:linear-gradient(135deg,#10b981,#06b6d4);color:#031811;font-weight:800;border:none;cursor:pointer;display:inline-block;text-decoration:none;padding:10px 14px;border-radius:9px;margin-top:10px}
+    .res{margin-top:12px;padding:12px;background:#0a1120;border-radius:8px;border:1px solid #1b314f;font-size:14px}
+    a{color:#22d3ee}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← Portal Brasil</a> · <a href="demos.html">Portfólio &amp; Demos</a> · <a href="global-tools.html">Global (EN)</a></p>
+    <h1>Calculadora Gratuita: Taxa da Maquininha vs Pix &amp; Repasse de Juros</h1>
+    <p style="color:#8ea2c6">Saiba o valor exato para cobrar no cartão de crédito (à vista ou parcelado) e receber 100% líquido igual ao Pix.</p>
+    <div class="card">
+      <label>Valor Líquido Desejado (R$) <input id="vl" type="number" value="250" step="0.01" /></label>
+      <label>Taxa Total da Maquininha / Gateway (%) <input id="tx" type="number" value="12.49" step="0.01" /></label>
+      <label>Número de Parcelas <input id="np" type="number" value="6" min="1" max="12" /></label>
+      <button onclick="calcPix()">Calcular Preço de Repasse</button>
+      <div class="res" id="outP"></div>
+    </div>
+    <div class="card">
+      <h2>Automatize sua Gestão Financeira &amp; Vendas PME</h2>
+      <p style="color:#8ea2c6">Kit completo com planilhas, fluxos n8n/Notion e scripts Python validados. Pagamento instantâneo via Pix (R$ 104,50) ou USDC.</p>
+      <a class="btn" href="https://global.transak.com/?fiatCurrency=BRL&amp;fiatAmount=104.5&amp;cryptoCurrencyCode=USDC&amp;network=base&amp;walletAddress=0xd55f22FC521411E27513E5F25854fB8A813EF40F&amp;disableWalletAddressForm=true&amp;paymentMethod=pix" target="_blank" rel="noopener">Baixar Kit Automação PME via Pix →</a>
+    </div>
+  </div>
+  <script>
+    function calcPix(){
+      const vl=+document.getElementById('vl').value||0, tx=(+document.getElementById('tx').value||0)/100, np=Math.max(1,+document.getElementById('np').value||1);
+      const cobrar=tx<0.95?vl/(1-tx):vl, taxaR=cobrar-vl, parc=cobrar/np;
+      document.getElementById('outP').innerHTML='Cobre no Cartão: <strong>R$ '+cobrar.toFixed(2)+'</strong> ('+np+'x de R$ '+parc.toFixed(2)+') · Taxa absorvida: R$ '+taxaR.toFixed(2)+' · No Pix você recebe <strong>R$ '+vl.toFixed(2)+'</strong> sem taxa.';
+    }
+    calcPix();
+  </script>
+</body>
+</html>
