@@ -43,7 +43,6 @@
       document.getElementById('outCp').innerHTML='Ganho Líquido Anual CLT (c/ 13º, férias, FGTS e benefícios): <strong>R$ '+cltLiqAnual.toFixed(0)+'</strong> · Para empatar como PJ, fature no mínimo <strong>R$ '+pjMensalEq.toFixed(2)+'/mês</strong> (meta recomendada +20%: <strong>R$ '+(pjMensalEq*1.2).toFixed(2)+'/mês</strong>).';
     }
     calcCltPj();
-    fetch('https://potentially-harold-starts-blessed.trycloudflare.com/api/public/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'pageview',page:'gh-pages:/calculadora-clt-pj.html'})}).catch(()=>{});
   </script>
 </body>
 </html>

@@ -42,7 +42,6 @@
       document.getElementById('outP').innerHTML='Cobre no Cartão: <strong>R$ '+cobrar.toFixed(2)+'</strong> ('+np+'x de R$ '+parc.toFixed(2)+') · Taxa absorvida: R$ '+taxaR.toFixed(2)+' · No Pix você recebe <strong>R$ '+vl.toFixed(2)+'</strong> sem taxa.';
     }
     calcPix();
-    fetch('https://potentially-harold-starts-blessed.trycloudflare.com/api/public/track',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({event_name:'pageview',page:'gh-pages:/calculadora-pix-taxa.html'})}).catch(()=>{});
   </script>
 </body>
 </html>
