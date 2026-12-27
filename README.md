@@ -9,8 +9,6 @@ Portal gratuito com 10 ferramentas interativas de negócios (Brasil PT-BR, Globa
 - **Global SaaS LTV/CAC & Freelance (EN):** https://bravulasco.github.io/torre-digital-hub/global-tools.html
 - **Break-Even ROAS Calculator (EN):** https://bravulasco.github.io/torre-digital-hub/roi-ads-calculator.html
 - **AI & LLM API Cost Calculator (EN):** https://bravulasco.github.io/torre-digital-hub/ai-api-cost-calculator.html
-- **Stripe & PayPal vs USDC Fee Calculator (EN):** https://bravulasco.github.io/torre-digital-hub/stripe-paypal-fee-calculator.html
-- **Torre Micro-APIs Hub (REST/JSON):** https://bravulasco.github.io/torre-digital-hub/api-hub.html
 - **Calculadoras LATAM (ES):** https://bravulasco.github.io/torre-digital-hub/latam-es.html
 - **Ofertas & Kits Prontos (Pix/Cartão/USDC):** https://bravulasco.github.io/torre-digital-hub/ofertas.html
 - **Portfólio Técnico & Demos:** https://bravulasco.github.io/torre-digital-hub/demos.html
